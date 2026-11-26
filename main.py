@@ -18,8 +18,15 @@ assert 1 <= len(LINE) <= 200, "entry must be 1-200 characters"
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read-back verification: the file on disk must hold exactly the
+    # line we meant to submit, nothing more and nothing less.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == LINE, "entry.txt does not match the expected line"
+    assert 1 <= len(written) <= 200, "entry must be 1-200 characters"
 
 if __name__ == "__main__":
     main()
